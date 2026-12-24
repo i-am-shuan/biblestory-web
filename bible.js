@@ -8,17 +8,16 @@
   var root = (document.currentScript || $('script[src$="bible.js"]')).src.replace(/bible\.js.*$/, '') + 'bible/';
   var reader = $('.reader');
 
-  // 소리: 기기에 들어 있는 영어 목소리로 읽는다
+  // 낱말 발음: 기기에 들어 있는 영어 목소리로 읽는다(장 전체는 아래의 녹음)
   var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
   var voice = function () {
     var v = synth.getVoices().filter(function (x) { return /^en[-_]US/i.test(x.lang); });
     var odd = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Good News|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox/; // 장난스러운 목소리는 쓰지 않는다
     return v.filter(function (x) { return /Samantha|Ava|Allison|Google US|Aria|Jenny/.test(x.name); })[0] || v.filter(function (x) { return !odd.test(x.name); })[0];
   };
-  var speak = function (text, rate, end) {
+  var speak = function (text, rate) {
     var u = new SpeechSynthesisUtterance(text), v = voice();
-    u.lang = 'en-US'; u.rate = rate; if (v) u.voice = v; if (end) { u.onend = end; u.onerror = function (e) { if (read && e.error !== 'interrupted' && e.error !== 'canceled') stop(); }; }
-    synth.speak(u); return u;
+    u.lang = 'en-US'; u.rate = rate; if (v) u.voice = v; synth.speak(u);
   };
   if (!synth) document.documentElement.classList.add('mute'); else synth.getVoices();
 
@@ -34,28 +33,38 @@
     }
   }
 
-  // 영어 듣기: 절마다 이어 읽고, 읽는 절에 빛깔을 준다
-  var read = $('[data-read]'), playing = 0, stop = function () {};
-  if (read && synth) {
-    read.hidden = false;
-    stop = function () { playing++; synth.cancel(); $$('.v.on').forEach(function (x) { x.classList.remove('on'); }); $('span', read).textContent = '영어 듣기'; read.classList.remove('on'); };
+  // 영어 듣기: 미국 성우 Bob Souer가 BSB를 읽은 녹음(CC0). 누를 때만 받고, 앞 주소가 안 되면 원래 배포처에서 받는다
+  var read = $('[data-read]'), bar = $('.player');
+  if (read && bar && window.Audio) {
+    var au = null, hold = false, seek = $('input', bar), time = $('.time', bar), slow = $('[data-slow]', bar), fail = $('.fail', bar);
+    var slowly = function () { return slow.getAttribute('aria-pressed') === 'true'; };
+    var clock = function (n) { n = Math.floor(n || 0); return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); };
+    var face = function () { var on = !!au && !au.paused; $('span', read).textContent = on ? '잠깐 멈추기' : au ? '이어 듣기' : '영어 듣기'; read.classList.toggle('on', on); };
+    var tick = function () {
+      var d = au && au.duration || 0; if (!hold) seek.value = d ? au.currentTime / d * 1000 : 0;
+      time.textContent = clock(hold ? seek.value / 1000 * d : au && au.currentTime) + (d ? ' / ' + clock(d) : ''); seek.setAttribute('aria-valuetext', time.textContent);
+    };
+    var start = function (src, at) {
+      var a = au = new Audio(src); a.playbackRate = slowly() ? .8 : 1;
+      a.addEventListener('loadedmetadata', function () { if (at) a.currentTime = at; tick(); });
+      a.addEventListener('timeupdate', tick); a.addEventListener('play', face); a.addEventListener('pause', face);
+      a.addEventListener('ended', function () { a.currentTime = 0; tick(); face(); });
+      a.addEventListener('error', function () {
+        if (src !== bar.dataset.b) return start(bar.dataset.b, a.currentTime);
+        au = null; face(); fail.hidden = false;
+      });
+      var p = a.play(); if (p) p.catch(face);
+      if (navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: $('h1 [lang=en]').textContent, artist: 'Bob Souer', album: 'Berean Standard Bible' });
+    };
+    read.hidden = false; slow.setAttribute('aria-pressed', get('bs-slow', false));
     read.addEventListener('click', function () {
-      if (read.classList.contains('on')) return stop();
-      synth.cancel(); read.classList.add('on'); $('span', read).textContent = '멈추기';
-      if (reader.dataset.view === 'ko') show('both');
-      var list = $$('.verses .v'), run = ++playing, from = list.findIndex(function (x) { return x.getBoundingClientRect().bottom > 140; });
-      var next = function (i) {
-        if (run !== playing) return;
-        $$('.v.on').forEach(function (x) { x.classList.remove('on'); });
-        if (i >= list.length) return stop();
-        var t = $('.en', list[i]).textContent; if (!t.trim()) return next(i + 1);
-        list[i].classList.add('on');
-        var r = list[i].getBoundingClientRect(); if (r.top < 120 || r.bottom > innerHeight - 40) list[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
-        speak(t, .9, function () { next(i + 1); });
-      };
-      next(Math.max(0, from));
+      if (synth) synth.cancel(); fail.hidden = true; bar.hidden = false; if (reader.dataset.view === 'ko') show('both');
+      if (!au) start(bar.dataset.a, 0); else if (au.paused) au.play(); else au.pause();
     });
-    addEventListener('pagehide', function () { synth.cancel(); });
+    seek.addEventListener('input', function () { hold = true; tick(); });
+    seek.addEventListener('change', function () { if (au && au.duration) au.currentTime = seek.value / 1000 * au.duration; hold = false; tick(); });
+    slow.addEventListener('click', function () { slow.setAttribute('aria-pressed', !slowly()); set('bs-slow', slowly()); if (au) au.playbackRate = slowly() ? .8 : 1; });
+    $$('[data-jump]', bar).forEach(function (b) { b.addEventListener('click', function () { if (au) { au.currentTime = Math.max(0, au.currentTime + Number(b.dataset.jump)); tick(); } }); });
   }
 
   // 내 단어장

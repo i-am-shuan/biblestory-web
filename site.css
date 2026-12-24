@@ -186,10 +186,13 @@ input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var
 .is-bible h1 [lang=en], .is-bible h2 [lang=en] { font: 400 .5em/1.2 var(--en); color: var(--soft); margin-left: 8px; white-space: nowrap; }
 .is-bible .crumb a { color: var(--c, var(--history)); } .is-bible .crumb a + a::before { content: "›"; display: inline-block; margin: 0 8px; color: var(--soft); }
 .reader .page-head { padding-bottom: 20px; } .reader .sum { max-width: 760px; }
-.tools { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px 0; box-shadow: 0 10px 14px -14px rgba(22, 35, 79, .5); }
+.tools { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; background: #fff; padding: 10px 0; box-shadow: 0 10px 14px -14px rgba(22, 35, 79, .5); }
 .seg { display: flex; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 2px var(--night); }
 .seg button { min-width: 62px; min-height: 48px; border: 0; background: none; font: 400 17px var(--head); color: var(--night); cursor: pointer; } .seg [aria-pressed=true] { background: var(--night); color: #fff; }
 .tool { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--mist); font: 400 17px var(--head); color: var(--night); text-decoration: none; cursor: pointer; } .tool:hover, .tool.on { background: #ffe9bd; }
+.player { order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding-top: 4px; border-top: 1px solid var(--line); } .player[hidden] { display: none; } .player input { flex: 1 1 60px; min-width: 0; height: 44px; accent-color: var(--night); }
+.player button { min-height: 44px; padding: 0 8px; border: 0; border-radius: 12px; background: none; font: 400 16px var(--head); color: var(--night); cursor: pointer; } .player button:hover { background: var(--mist); } .player [aria-pressed=true] { background: var(--night); color: #fff; }
+.player .time { font: 400 15px var(--text); color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; } .player .fail { flex: 1 0 100%; font-size: 16px; color: #a32020; }
 .is-bible svg { width: 24px; height: 24px; display: block; fill: none; }
 .step { display: flex; gap: 4px; margin-left: auto; } .step a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; font: 400 30px/1 var(--head); color: var(--night); text-decoration: none; background: var(--mist); } .step a:hover { background: #ffe9bd; }
 .v { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 0 30px; padding: 15px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 78px; }
