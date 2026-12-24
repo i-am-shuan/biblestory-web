@@ -1,0 +1,225 @@
+/* 바이블스토리 홈페이지. 밤(창조 앞)에서 새벽(새 하늘과 새 땅)으로: 성경 순서 띠의 여덟 빛깔이 이 모양의 중심이다. */
+@font-face { font-family: Jua; src: url(font/Jua-Regular.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Gowun; src: url(font/GowunDodum-Regular.woff) format("woff"); font-display: swap; }
+
+:root {
+  --night: #16234f; --ink: #1c2747; --soft: #54607f; --line: #d9dfec; --paper: #ffffff; --mist: #f1f5fb;
+  --gold: #f6b73c; --gold-deep: #9a5b00;
+  --law: #2c3f8f; --history: #2f6fb3; --wisdom: #1f8a92; --prophets: #3f8f5b; --gospels: #b9780a; --acts: #c9582f; --letters: #b8476c; --revelation: #7a54b0;
+  --head: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --text: Gowun, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+.g-law { --c: var(--law); } .g-history { --c: var(--history); } .g-wisdom { --c: var(--wisdom); } .g-prophets { --c: var(--prophets); }
+.g-gospels { --c: var(--gospels); } .g-acts { --c: var(--acts); } .g-letters { --c: var(--letters); } .g-revelation { --c: var(--revelation); }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.8 var(--text); word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, b, summary, legend, .btn, .brand, nav a { font-family: var(--head); font-weight: 400; }
+h1, h2, h3 { line-height: 1.3; margin: 0; text-wrap: balance; color: var(--night); }
+p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--history); text-underline-offset: 4px; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 760px; }
+.small { font-size: 15px; color: var(--soft); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 14px; z-index: 9; }
+
+/* 위 */
+.top { background: var(--night); color: #fff; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 23px; margin-right: auto; }
+.brand img { border-radius: 10px; }
+.top nav { display: flex; flex-wrap: wrap; margin: 0 -10px; }
+.top nav a { color: #dbe4ff; text-decoration: none; font-size: 18px; padding: 8px 10px; }
+.top nav a:hover, .top nav a[aria-current] { color: #ffd98a; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 26px; border-radius: 14px; font-size: 19px; line-height: 1.2; text-decoration: none; border: 0; cursor: pointer; }
+.btn.gold { background: var(--gold); color: #3b2300; } .btn.gold:hover { background: #ffc95c; }
+.btn.navy { background: var(--night); color: #fff; } .btn.navy:hover { background: #24367a; }
+.btn.line { background: #fff; color: var(--night); box-shadow: inset 0 0 0 2px var(--night); } .btn.line:hover { background: var(--mist); }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.more { margin-top: 26px; } .more a { font-family: var(--head); font-size: 19px; }
+
+/* 첫 화면 */
+.hero { position: relative; background: #86b4dc; overflow: hidden; }
+.hero picture img { width: 100%; height: min(74vh, 640px); min-height: 460px; object-fit: cover; object-position: 50% 78%; }
+.hero .wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; padding-bottom: 60px; }
+.hero h1 { font-size: clamp(44px, 7.4vw, 84px); line-height: 1.12; }
+.hero p { font-size: clamp(18px, 2vw, 21px); line-height: 1.6; color: var(--night); }
+
+.today { display: grid; grid-template-columns: 1fr minmax(0, 560px); gap: 48px; align-items: center; position: relative; }
+.today-text { padding: 44px 0 24px; }
+.today h2 { font-size: 20px; color: var(--gold-deep); }
+.today a { color: inherit; text-decoration: none; display: block; }
+.today b { display: block; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.25; color: var(--night); margin: 6px 0 10px; }
+.today #today:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+.today .d { display: block; margin-top: 14px; }
+.today img { border-radius: 20px; margin-top: -48px; width: 100%; box-shadow: 0 0 0 6px #fff; }
+.ref { display: inline-block; font-family: var(--head); font-size: 17px; color: var(--gold-deep); }
+
+.path { padding-top: 84px; } .path h2, .band h2, .apps h2, .teach h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 22px; }
+
+/* 성경 순서 띠 */
+.bible-bar { position: relative; }
+.segs { display: flex; gap: 3px; border-radius: 12px; overflow: hidden; }
+.segs a { flex: 1 1 0; min-width: 74px; height: 44px; background: var(--c); color: #fff; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+.segs a:hover { filter: brightness(1.15); } .segs span { overflow: hidden; text-overflow: clip; }
+.is-here { padding-top: 26px; } .is-here .segs a { height: 14px; min-width: 0; } .is-here .segs span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-here .segs a:not([aria-current]) { opacity: .38; }
+.here { position: absolute; top: 19px; width: 26px; height: 26px; margin-left: -13px; background: var(--gold); border: 4px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--night); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 30px 22px; margin-top: 28px; }
+.tile { color: var(--ink); text-decoration: none; display: block; }
+.tile img { width: 100%; border-radius: 14px; border-bottom: 5px solid var(--c); }
+.tile b { display: block; font-size: 21px; line-height: 1.35; margin-top: 10px; color: var(--night); }
+.tile span { font-size: 15.5px; color: var(--soft); line-height: 1.5; display: block; }
+.tile:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* 첫 화면의 한영 성경: 한 절을 나란히 */
+.duo { padding-top: 90px; } .duo h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 10px; } .duo > p { max-width: 640px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 44px; margin: 26px 0 28px; padding: 26px 0; border-top: 2px dotted var(--line); border-bottom: 2px dotted var(--line); } .pair p { font-size: 22px; line-height: 1.75; } .pair [lang=en] { font: 400 21px/1.7 Georgia, "Noto Serif", serif; word-break: normal; } .pair cite { grid-column: 1 / -1; font: 400 17px var(--head); color: var(--gold-deep); }
+.to-bible { margin-top: 6px; font-family: var(--head); font-size: 17px; }
+
+/* 영상 */
+.band { background: var(--night); color: #dbe4ff; margin-top: 90px; padding: 72px 0; } .band h2 { color: #fff; } .band a { color: #ffd98a; }
+.clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 30px 22px; }
+.clips.wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.clip { margin: 0; }
+.play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #0d1738; border-radius: 16px; overflow: hidden; cursor: pointer; aspect-ratio: 16 / 9; }
+.clip.tall .play, .clip.tall iframe { aspect-ratio: 9 / 14; }
+.play img { width: 100%; height: 100%; object-fit: cover; }
+.play i { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px; border-radius: 50%; background: var(--gold); } .play:hover i { background: #ffd070; }
+.play i::after { content: ""; position: absolute; left: 27px; top: 21px; border: solid transparent; border-width: 13px 0 13px 21px; border-left-color: #3b2300; }
+.clip iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; display: block; background: #000; }
+.clip figcaption { padding-top: 10px; line-height: 1.45; } .clip figcaption b { display: block; font-size: 19px; } .clip figcaption a { font-size: 15.5px; }
+.vsec { margin-top: 56px; } .vsec h2 { font-size: 28px; margin-bottom: 20px; }
+
+.apps { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; align-items: center; padding-top: 90px; padding-bottom: 90px; }
+.apps p { margin-bottom: 24px; } .apps .small { margin: 16px 0 0; } .apps > img { border-radius: 20px; }
+.teach { background: #fff2d6; padding: 64px 0; } .teach p { max-width: 640px; }
+
+/* 이야기 */
+.page-head { padding: 56px 0 28px; } .page-head h1 { font-size: clamp(36px, 5vw, 52px); margin-bottom: 14px; } .page-head p { max-width: 640px; } .page-head .acts { margin: 22px 0 12px; }
+.is-story .bible-bar { margin-top: 20px; }
+.story { max-width: 688px; margin: 0 auto; padding: 0 24px; }
+.story-head { padding: 34px 0 26px; }
+.crumb { font-family: var(--head); font-size: 17px; } .crumb a { color: var(--c); }
+.story h1 { font-size: clamp(38px, 7vw, 58px); margin: 4px 0 8px; }
+.lede { font-size: 21px; line-height: 1.6; margin-bottom: 8px; }
+.story figure { margin: 0; } .story img { border-radius: 18px; width: 100%; }
+.story section, .cards li { margin-top: 44px; }
+.story h2 { font-size: 28px; } .open h2:not(:first-child) { margin-top: 32px; }
+.at { font-family: var(--head); font-size: 16px; color: var(--gold-deep); margin-top: 2px; }
+.open p:not(.at), .close p:not(.at) { margin-top: 10px; } .open .at, .close .at { margin-top: 8px; }
+.cards { list-style: none; margin: 0; padding: 0; }
+.cards li { padding-top: 44px; border-top: 2px dotted var(--line); } .cards img { margin-bottom: 20px; }
+.cards .bg { background: var(--mist); border-radius: 14px; padding: 14px 18px; margin: 14px 0; font-size: 17px; line-height: 1.75; }
+.cards li > p:not([class]) { margin-top: 12px; font-size: 19px; line-height: 1.85; }
+.point { font-family: var(--head); font-size: 20px; color: var(--c); margin-top: 12px; line-height: 1.55; }
+.gospel { background: #eaf4ff; border-radius: 20px; padding: 28px; margin-top: 44px; } .gospel p { margin-top: 10px; }
+.watch .clip { max-width: 320px; margin-top: 18px; }
+.quiz { background: var(--mist); border-radius: 22px; padding: 30px 28px; }
+.quiz fieldset { border: 0; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+.quiz legend { font-size: 21px; line-height: 1.5; margin-bottom: 12px; padding: 0; color: var(--night); }
+.quiz button { font: 400 18px/1.45 var(--text); color: var(--ink); min-height: 56px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; }
+.quiz button:hover:not(:disabled) { border-color: var(--history); }
+.quiz .right { background: #dff5e3; border-color: #3f8f5b; color: #14532d; } .quiz .wrong { text-decoration: line-through; color: var(--soft); } .quiz button:disabled:not(.right) { opacity: .6; cursor: default; }
+.quiz .hint, .quiz details { grid-column: 1 / -1; font-size: 17px; } .quiz .hint { color: var(--gold-deep); } .quiz summary { cursor: pointer; font-size: 16px; color: var(--soft); padding: 6px 0; }
+.story .acts { margin-top: 40px; } .note { margin-top: 16px; font-size: 16px; color: var(--soft); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 688px; margin-top: 56px; padding-top: 32px; border-top: 2px dotted var(--line); }
+
+/* 모아 보기 */
+.sticky { position: sticky; top: 0; background: #fff; padding: 14px 0; z-index: 3; box-shadow: 0 10px 14px -14px rgba(22, 35, 79, .5); }
+.find { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-family: var(--head); }
+input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var(--text); color: var(--ink); padding: 8px 16px; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
+.group { scroll-margin-top: 140px; margin-top: 56px; } .group h2 { font-size: 30px; color: var(--c); } .group small { font: 400 17px var(--text); color: var(--soft); margin-left: 8px; }
+.none { padding: 40px 0; }
+
+/* 앱 · 교사 · 소개 */
+.feat { display: grid; grid-template-columns: 250px 1fr; gap: 20px 48px; align-items: center; margin-top: 56px; } .feat.wide { grid-template-columns: 7fr 5fr; }
+.feat img { border-radius: 20px; width: 100%; } .feat h2 { font-size: 29px; margin-bottom: 10px; }
+.promise { background: #fff2d6; border-radius: 24px; padding: 34px 32px; margin-top: 72px; } .promise ul, .plain { margin: 12px 0 0; padding-left: 22px; } .promise h2 { font-size: 28px; }
+.narrow section { margin-top: 52px; } .narrow section h2 { font-size: 29px; margin-bottom: 12px; }
+.find.big { flex-wrap: wrap; margin-top: 24px; } .find.big label { width: 100%; font-size: 19px; }
+.steps { list-style: none; margin: 0; padding: 0; } .steps li { display: grid; grid-template-columns: 74px 1fr; column-gap: 18px; padding: 18px 0; border-top: 2px dotted var(--line); }
+.steps b { grid-row: span 2; font-size: 27px; color: var(--gold-deep); line-height: 1.3; } .steps h3 { font-size: 22px; }
+.plain li { margin-bottom: 8px; } .clip.big { max-width: 640px; margin-top: 20px; }
+.maker { margin: 24px 0 0; } .maker dt { font-family: var(--head); font-size: 22px; color: var(--night); margin-top: 26px; } .maker dd { margin: 4px 0 0; }
+
+.foot { background: var(--night); color: #c9d4f3; margin-top: 90px; padding: 44px 0 56px; font-size: 16px; } .foot a { color: #fff; }
+.foot-name { font-family: var(--head); font-size: 21px; color: #fff; } .foot ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0; margin: 14px 0; } .foot .small { color: #a9b6dd; }
+.teach + .foot, main:has(.teach:last-of-type) + .foot { margin-top: 0; }
+
+@media (max-width: 860px) {
+  .today { grid-template-columns: 1fr; gap: 8px; margin-top: -40px; } #today-img { order: -1; } .today img { margin-top: 0; } .today-text { padding: 14px 0 0; }
+  .apps { grid-template-columns: 1fr; gap: 30px; padding-top: 70px; padding-bottom: 70px; }
+  .feat, .feat.wide { grid-template-columns: 1fr; } .feat:not(.wide) img { max-width: 260px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 17.5px; } .wrap, .story { padding-left: 18px; padding-right: 18px; }
+  .brand { width: 100%; } .top nav { width: calc(100% + 20px); justify-content: space-between; } .top nav { flex-wrap: nowrap; } .top nav a { font-size: 16px; padding: 10px 5px; white-space: nowrap; }
+  .hero .wrap { justify-content: flex-start; padding-top: 44px; } .hero picture img { height: 560px; }
+  .segs:not(.is-here .segs) { flex-wrap: wrap; } .path .segs a, .sticky .segs a { flex: 1 1 22% !important; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .tile b { font-size: 18.5px; }
+  .pair { grid-template-columns: 1fr; } .pair p { font-size: 20px; } .pair [lang=en] { font-size: 19px; }
+  .clips:not(.wide) { grid-template-columns: 1fr 1fr; gap: 24px 14px; } .clips.wide { grid-template-columns: 1fr; } .play i { transform: scale(.8); } .clip figcaption b { font-size: 17.5px; }
+  .quiz { padding: 24px 18px; } .quiz fieldset { grid-template-columns: 1fr; } .group { scroll-margin-top: 190px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* 인쇄: 교회학교에서 나눠 주는 종이(그림은 두 줄, 영상 · 단추 없음) */
+@media print {
+  @page { margin: 14mm; }
+  body { font-size: 11pt; line-height: 1.6; }
+  .top, .foot, .bible-bar, .watch, .acts, .note, .pager, .crumb, .skip, .quiz details { display: none !important; }
+  .story { max-width: none; padding: 0; } .story-head { padding: 0 0 8pt; } .story h1 { font-size: 24pt; } .story h2 { font-size: 14pt; } .lede { font-size: 12pt; }
+  .lead img { max-height: 62mm; width: auto; } .cards { columns: 2; column-gap: 8mm; } .cards li { break-inside: avoid; margin: 0 0 8pt; padding: 8pt 0 0; } .cards img { margin-bottom: 6pt; }
+  .story section { margin-top: 10pt; } .cards .bg { padding: 0; background: none; font-size: 10pt; margin: 4pt 0; } .cards li > p:not([class]), .point { font-size: 11pt; margin-top: 4pt; }
+  .quiz { background: none; padding: 0; break-before: auto; } .quiz fieldset { break-inside: avoid; margin-top: 10pt; gap: 4pt; } .quiz legend { font-size: 12pt; margin-bottom: 4pt; } .quiz button { border: 1px solid #999; min-height: 0; padding: 4pt 8pt; font-size: 10.5pt; }
+}
+
+/* 한영 성경: 한글과 영어를 나란히. 영어는 획이 있는 글꼴로 갈라 보인다 */
+.is-bible { --en: Georgia, "Noto Serif", "Times New Roman", serif; --ipa: "Lucida Sans Unicode", "Segoe UI", "Noto Sans", "Helvetica Neue", system-ui, sans-serif; }
+.is-bible h1 [lang=en], .is-bible h2 [lang=en] { font: 400 .5em/1.2 var(--en); color: var(--soft); margin-left: 8px; white-space: nowrap; }
+.is-bible .crumb a { color: var(--c, var(--history)); } .is-bible .crumb a + a::before { content: "›"; display: inline-block; margin: 0 8px; color: var(--soft); }
+.reader .page-head { padding-bottom: 20px; } .reader .sum { max-width: 760px; }
+.tools { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px 0; box-shadow: 0 10px 14px -14px rgba(22, 35, 79, .5); }
+.seg { display: flex; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 2px var(--night); }
+.seg button { min-width: 62px; min-height: 48px; border: 0; background: none; font: 400 17px var(--head); color: var(--night); cursor: pointer; } .seg [aria-pressed=true] { background: var(--night); color: #fff; }
+.tool { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--mist); font: 400 17px var(--head); color: var(--night); text-decoration: none; cursor: pointer; } .tool:hover, .tool.on { background: #ffe9bd; }
+.is-bible svg { width: 24px; height: 24px; display: block; fill: none; }
+.step { display: flex; gap: 4px; margin-left: auto; } .step a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; font: 400 30px/1 var(--head); color: var(--night); text-decoration: none; background: var(--mist); } .step a:hover { background: #ffe9bd; }
+.v { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 0 30px; padding: 15px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 78px; }
+.v > b { font: 400 16px/33px var(--head); color: var(--c, var(--gold-deep)); } .v .ko { font-size: 19px; line-height: 1.85; } .v .en { font: 400 18.5px/1.8 var(--en); word-break: normal; cursor: pointer; }
+.v.on { background: #fff6e2; box-shadow: -14px 0 0 #fff6e2, 14px 0 0 #fff6e2; } .v:target { background: #fff6e2; }
+.v.title { border: 0; padding-bottom: 0; } .v.title p { font-size: 16px; color: var(--soft); cursor: default; }
+.v a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: color-mix(in srgb, var(--c) 45%, #fff); } .v a.ph { text-decoration-style: wavy; text-decoration-thickness: 1.5px; } .v a:hover { background: #fff0cc; }
+[data-view=ko] .v, [data-view=en] .v { grid-template-columns: 34px minmax(0, 720px); } [data-view=ko] .v .en, [data-view=en] .v .ko { display: none; }
+#study { margin-top: 72px; scroll-margin-top: 80px; } #study h2:not(:first-child) { margin-top: 56px; } #study h2 { font-size: 29px; } #study > .acts { margin: 18px 0 6px; }
+.lex { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.lex li, .entry { display: grid; grid-template-columns: 48px 1fr auto auto; gap: 6px; align-items: center; } .lex li { padding: 10px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; } .lex li:target { background: #fff6e2; }
+.lex b, .entry b, .quiz legend .en { font: 700 21px/1.4 var(--en); color: var(--night); } .ipa { font: 400 16px/1.5 var(--ipa); color: var(--soft); white-space: nowrap; }
+.lex .ko, .entry .ko { font-size: 17.5px; line-height: 1.55; } .lex .ko i, .entry .ko i { font: 400 14px/1 var(--head); color: var(--c, var(--gold-deep)); margin-right: 3px; } .idi b { font-size: 19px; }
+.say, .keep { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--night); cursor: pointer; padding: 0; } .say:hover, .keep:hover { background: var(--mist); } .keep { color: #8b96b5; } .keep[aria-pressed=true] { color: var(--gold-deep); } .keep[aria-pressed=true] svg { fill: var(--gold); } .mute .say { visibility: hidden; }
+.lex .at { font: 400 16px var(--head); padding: 10px 6px; }
+.lex.off .ko { width: max-content; max-width: 100%; border-radius: 8px; background: var(--mist); cursor: pointer; } .lex.off .ko:not(.seen) > * { visibility: hidden; }
+#test { margin-top: 16px; } #test fieldset { margin: 0; } #test .btn { margin-top: 14px; border: 0; color: #fff; background: var(--night); }
+#pop { position: absolute; z-index: 9; width: max-content; min-width: 260px; max-width: 400px; background: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 0 0 2px var(--night), 0 14px 34px rgba(22, 35, 79, .28); }
+.rel { margin-top: 72px; } .rel h2 { font-size: 29px; } .rel .tiles { grid-template-columns: repeat(auto-fill, minmax(230px, 260px)); }
+.turn { display: flex; justify-content: space-between; gap: 12px; margin-top: 64px; } .credit { margin-top: 26px; max-width: 760px; }
+.nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px; margin-top: 16px; } .nums a { min-height: 52px; display: grid; place-items: center; border-radius: 12px; background: var(--mist); font: 400 19px var(--head); text-decoration: none; color: var(--night); } .nums a:hover { background: var(--c); color: #fff; }
+.part { margin-top: 44px; } .part h2 { font-size: 26px; color: var(--c); margin-bottom: 8px; } .part p { max-width: 760px; }
+.starts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; } .starts a { display: block; padding: 16px 18px; border-bottom: 5px solid var(--c); background: var(--mist); border-radius: 14px; text-decoration: none; color: var(--ink); } .starts a:hover { background: #ffe9bd; } .starts b { display: block; font-size: 21px; color: var(--night); } .starts span { font-size: 16px; line-height: 1.5; display: block; } .start h2 { font-size: 29px; }
+.books { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 22px; margin-top: 14px; } .books a { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; } .books b { font-size: 20px; line-height: 1.35; color: var(--night); } .books span { font: 400 15.5px/1.4 var(--en); color: var(--soft); } .books a:hover b { color: var(--c); }
+.is-bible .group { scroll-margin-top: 20px; }
+@media (max-width: 860px) { .v { gap: 0 20px; } .starts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) {
+  .tools { flex-wrap: wrap; gap: 8px; } .seg { flex: 1 1 calc(100% - 112px); } .seg button { flex: 1; min-width: 0; } .step { margin-left: 0; } .tool { flex: 1; justify-content: center; white-space: nowrap; padding: 0 8px; } .tools .seg { order: 0; } .step { order: 1; } .tool { order: 2; }
+  .v, [data-view=ko] .v, [data-view=en] .v { grid-template-columns: 30px 1fr; gap: 0 6px; scroll-margin-top: 128px; } .v .en { grid-column: 2; margin-top: 6px; font-size: 18px; } [data-view=en] .v .en { margin-top: 0; } .v .ko { font-size: 18.5px; }
+  .lex { grid-template-columns: 1fr; } .lex li { scroll-margin-top: 130px; } #study { scroll-margin-top: 126px; } .ipa { white-space: normal; }
+  #pop { position: fixed; left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; padding: 14px; } .books { grid-template-columns: 1fr 1fr; } .starts a { padding: 14px; } .turn .btn { padding: 8px 14px; font-size: 17px; }
+}
+@media print { .tools, .say, .keep, .turn, #test, .rel, .credit, .is-bible .more { display: none !important; } .v { padding: 4pt 0; gap: 0 6mm; break-inside: avoid; } .v .ko { font-size: 10.5pt; line-height: 1.5; } .v .en { font-size: 10pt; line-height: 1.5; } .lex li { padding: 2pt 0; grid-template-columns: 1fr auto; } .lex b { font-size: 11pt; } .lex .ko { font-size: 10pt; } #study { margin-top: 12pt; } }
