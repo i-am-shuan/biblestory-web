@@ -5,7 +5,7 @@
   var get = function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   var set = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 저장을 막은 브라우저: 이번 방문에만 쓴다 */ } };
   var el = function (tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
-  var root = (document.currentScript || $('script[src$="bible.js"]')).src.replace(/bible\.js.*$/, '') + 'bible/';
+  var root = (document.currentScript || $('script[src*="bible.js"]')).src.replace(/bible\.js.*$/, '') + 'bible/';
   var reader = $('.reader');
 
   // 낱말 발음: 원어민 낭독에서 잘라 낸 소리(bible/say). 없는 말과 소리를 못 받은 때만 기기에 들어 있는 영어 목소리로 읽는다
@@ -59,7 +59,7 @@
     var toT = function (v) { var t = 0; spans().some(function (x) { var d = x[1] - x[0]; t = x[0] + Math.min(v, d); v -= d; return v <= 0; }); return t; };
     var slowly = function () { return slow.getAttribute('aria-pressed') === 'true'; };
     var clock = function (n) { n = Math.floor(n || 0); return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); };
-    var face = function () { var on = !!au && !au.paused; $('span', read).textContent = on ? '잠깐 멈추기' : au ? '이어 듣기' : NAME[mode()]; read.classList.toggle('on', on); };
+    var face = function () { var on = !!au && !au.paused; $('span', read).textContent = on ? '잠깐 멈추기' : au && au.currentTime > .5 ? '이어 듣기' : NAME[mode()]; read.classList.toggle('on', on); };
     var light = function (i) { // 읽는 절(구간 순번)에 빛
       if (i === was) return; was = i; $$('.v.now').forEach(function (x) { x.classList.remove('now', 'k', 'e'); });
       var g = SEG[kind][i]; if (!g) return; var row = $('#v' + g[0]); if (!row) return; row.classList.add('now', g[1]);
@@ -177,9 +177,10 @@
     if (ev.clientX < box.left - 8 || ev.clientX > box.right + 8 || ev.clientY < box.top - 8 || ev.clientY > box.bottom + 8) return null;
     return { w: t.slice(a, z), r: box };
   };
+  var own = JSON.parse(reader && reader.dataset.own || '{}'); // 이 장에서만 개역한글이 다르게 적은 이름
   var look = function (w, r) {
     load().then(function (d) {
-      if (d.names[w]) return open(entry(w, '', d.names[w][0], d.names[w][1], false, d.snd(w)), r);
+      if (d.names[w]) return open(entry(w, '', d.names[w][0], own[w] || d.names[w][1], false, d.snd(w)), r);
       var l = w.toLowerCase(), i = l in d.at ? d.at[l] : d.forms[l], x = d.words[i];
       open(x ? entry(x[0], x[1], x[2], x[3], true, d.snd(x[0])) : entry(w, '', '', '이 사전에는 없는 낱말이에요.'), r);
     }).catch(function () { dict = null; open(entry(w, '', '', '뜻을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'), r); });
@@ -214,7 +215,7 @@
   if (test) test.addEventListener('click', function () {
     var all = $$('.lex:not(.idi):not(.nam) li').map(function (li) { return { w: li.dataset.w, c: $('.say', li).dataset.c, ipa: ($('.ipa', li) || {}).textContent || '', ko: $('.ko span', li).textContent }; });
     box.hidden = false; box.textContent = '';
-    if (all.length < 4) { box.appendChild(el('p', '', '낱말을 네 개 넘게 담으면 시험을 볼 수 있어요.')); return; }
+    if (all.length < 4) { box.appendChild(el('p', '', '낱말을 네 개 이상 담으면 시험을 볼 수 있어요.')); return; }
     var ask = mix(all).slice(0, 8), n = 0, right = 0;
     var next = function () {
       box.textContent = '';
@@ -258,10 +259,14 @@
   var go = $('#go');
   if (go) {
     var books = JSON.parse($('#books').textContent), norm = function (s) { return s.toLowerCase().replace(/\s+/g, ''); };
+    var ALSO = { mt: 'matthew', mk: 'mark', lk: 'luke', jn: 'john', '1jn': '1john', '2jn': '2john', '3jn': '3john', dt: 'deuteronomy', jdg: 'judges', jas: 'james', ezk: 'ezekiel', phm: 'philemon', phlm: 'philemon', songofsolomon: 'songofsongs' };
     var where = function (s) {
-      var m = s.trim().match(/^((?:[1-3]\s*)?[^\d:]+?)(?:\s*(\d+)\s*(?:[장편:]\s*(\d+)?)?\s*절?)?$/); if (!m) return null;
-      var k = norm(m[1]), b = books.filter(function (x) { return norm(x[2]) === k || x[3] === k || norm(x[4]) === k; })[0]
-        || books.filter(function (x) { return k.length > 1 && (norm(x[2]).indexOf(k) === 0 || norm(x[4]).indexOf(k) === 0); })[0];
+      var m = s.trim().replace(/요한\s*([123])\s*서/, function (x, n) { return '요한' + '일이삼'[n - 1] + '서'; }).replace(/(\d)\s*절?\s*[-~–—,]\s*\d.*$/, '$1') // '16-18'은 앞 절로
+        .match(/^((?:[1-3]\s*)?[^\d:]+?)(?:\s*(\d+)\s*(?:[장편:.]\s*(\d+)?)?\s*절?)?$/); if (!m) return null;
+      var k = norm(m[1]).replace(/\.$/, ''); k = ALSO[k] || k;
+      var b = books.filter(function (x) { return norm(x[2]) === k || x[3] === k || norm(x[4]) === k; })[0]
+        || books.filter(function (x) { return k.length > 1 && (norm(x[2]).indexOf(k) === 0 || norm(x[4]).indexOf(k) === 0); })[0]
+        || books.filter(function (x) { return k.length > 1 && norm(x[2]).indexOf(k) > 0; })[0];
       if (!b || (m[2] && (+m[2] < 1 || +m[2] > b[1]))) return null;
       return b[0] + '/' + (m[2] ? +m[2] + '/' + (m[3] ? '#v' + +m[3] : '') : '');
     };

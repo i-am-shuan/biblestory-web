@@ -17,12 +17,24 @@
   // 이야기 찾기
   var find = $('#find');
   if (find) {
+    // '창세기 37:3' · '창세기 37장 3절'은 창세기 37장으로. 책과 장은 한 낱말로 견준다('창세기37' 꼴)
+    var split = function (s) {
+      return s.trim().replace(/요한\s*([123])\s*서/g, function (x, n) { return '요한' + '일이삼'[n - 1] + '서'; }).replace(/(\d+)\s*[-~–—]\s*\d+\s*([장편])/g, '$1$2').replace(/(\d+)\s*(?::|장|편)\s*\d+(?:\s*[-~–—,]\s*\d+)*\s*절?/g, '$1').replace(/([가-힣])\s*(\d+)\s*[장편]?(?=\s|$)/g, '$1$2').split(/\s+/).filter(Boolean);
+    };
+    var hit = function (t, w, loose) { // 그대로 없으면 조사를 떼고('노아의') 띄어쓰기도 보지 않는다('사자굴')
+      var d = t.dataset.w; if (/[가-힣]\d+$/.test(w) || w === '에서') return (' ' + d + ' ').indexOf(' ' + w + ' ') >= 0;
+      if (d.indexOf(w) >= 0) return true;
+      if (!loose) return false;
+      var s = w.length > 2 ? w.replace(/(?:의|과|와|이|가|은|는|을|를)$/, '') : w;
+      return d.indexOf(s) >= 0 || d.replace(/\s+/g, '').indexOf(w) >= 0;
+    };
     var run = function () {
-      var words = find.value.trim().split(/\s+/).filter(Boolean), any = false;
+      var words = split(find.value), any = false;
+      var loose = !$$('.tile[data-w]').some(function (t) { return words.every(function (w) { return hit(t, w); }); });
       $$('.group').forEach(function (g) {
         var n = 0;
         $$('.tile', g).forEach(function (t) {
-          var ok = words.every(function (w) { return t.dataset.w.indexOf(w) >= 0; });
+          var ok = words.every(function (w) { return hit(t, w, loose); });
           t.hidden = !ok; if (ok) n++;
         });
         g.hidden = !n; if (n) any = true;
