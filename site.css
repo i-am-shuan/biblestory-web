@@ -223,3 +223,16 @@ input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var
   #pop { position: fixed; left: 12px; right: 12px; bottom: 12px; width: auto; max-width: none; padding: 14px; } .books { grid-template-columns: 1fr 1fr; } .starts a { padding: 14px; } .turn .btn { padding: 8px 14px; font-size: 17px; }
 }
 @media print { .tools, .say, .keep, .turn, #test, .rel, .credit, .is-bible .more { display: none !important; } .v { padding: 4pt 0; gap: 0 6mm; break-inside: avoid; } .v .ko { font-size: 10.5pt; line-height: 1.5; } .v .en { font-size: 10pt; line-height: 1.5; } .lex li { padding: 2pt 0; grid-template-columns: 1fr auto; } .lex b { font-size: 11pt; } .lex .ko { font-size: 10pt; } #study { margin-top: 12pt; } }
+
+/* 선생님용 한 장 안내문: 인쇄하면 A4 한 쪽 */
+.sheet .mark { display: flex; align-items: center; gap: 12px; font-size: 17px; color: var(--soft); margin-bottom: 10px; } .sheet .mark img { border-radius: 10px; }
+.sheet .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } .sheet .days { list-style: none; margin: 12px 0 0; padding: 0; } .sheet .days li { padding: 8px 0; border-bottom: 1px solid var(--line); } .sheet .days b { display: block; color: var(--history); }
+.sheet .codes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; } .sheet .codes figure { margin: 0; display: grid; grid-template-columns: 132px 1fr; gap: 20px; align-items: center; } .sheet .codes svg { width: 132px; height: 132px; display: block; } .sheet .codes b { display: block; font-size: 20px; color: var(--night); }
+@media (max-width: 640px) { .sheet .two, .sheet .codes { grid-template-columns: 1fr; gap: 24px; } }
+@page sheet { size: A4 portrait; margin: 13mm 15mm; }
+@media print {
+  .sheet { page: sheet; max-width: none; padding: 0; } .sheet .page-head { padding: 0 0 7pt; border-bottom: 2pt solid #16234f; } .sheet .mark { font-size: 11pt; margin: 0 0 4pt; gap: 6pt; } .sheet .mark img { width: 24pt; height: 24pt; border-radius: 6pt; } .sheet .page-head p:not(.mark) { font-size: 12pt; } .sheet h1 { font-size: 26pt; } .sheet h2 { font-size: 15pt; margin: 0; } .sheet section { margin: 14pt 0 0; padding: 0; background: none; break-inside: avoid; }
+  .sheet .steps { margin: 4pt 0 0; } .sheet .steps li { grid-template-columns: 40pt 1fr; column-gap: 8pt; padding: 6pt 0; border-top: 1pt solid #d9dfec; } .sheet .steps b { font-size: 17pt; } .sheet .steps h3 { font-size: 12.5pt; } .sheet .steps p { font-size: 11pt; line-height: 1.5; } .sheet .two { grid-template-columns: 5fr 7fr; gap: 9mm; } .sheet .codes { grid-template-columns: 1fr 1fr; gap: 9mm; }
+  .sheet .days { margin-top: 4pt; } .sheet .days li { display: grid; grid-template-columns: 58pt 1fr; gap: 6pt; padding: 3pt 0; font-size: 11pt; line-height: 1.5; } .sheet .plain { margin: 5pt 0 0; font-size: 11pt; line-height: 1.55; } .sheet .plain li { margin: 0 0 2pt; }
+  .sheet .codes figure { grid-template-columns: 30mm 1fr; gap: 5mm; font-size: 11pt; line-height: 1.5; } .sheet .codes svg { width: 30mm; height: 30mm; } .sheet .codes b { font-size: 13pt; } .sheet a { color: inherit; text-decoration: none; }
+}
