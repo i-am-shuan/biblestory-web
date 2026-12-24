@@ -244,3 +244,5 @@ input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var
 .policy ul { padding-left: 1.2em; margin: 12px 0 0; } .policy li { margin: 10px 0; } .policy p + p { margin-top: 12px; } .policy strong { font-family: var(--head); font-weight: 400; color: var(--night); }
 .qna h3 { font-size: 21px; margin-top: 24px; } .qna h3 + p { margin-top: 4px; } .narrow .plain + p { margin-top: 14px; }
 .scan { display: grid; grid-template-columns: 124px 1fr; gap: 18px; align-items: center; margin: 26px 0 0; max-width: 460px; font-size: 16px; line-height: 1.6; } .scan svg { width: 124px; height: 124px; display: block; } .scan b { display: block; font-size: 19px; color: var(--night); }
+.droid { background: var(--mist); border-radius: 24px; padding: 34px 32px; margin-top: 40px; scroll-margin-top: 20px; } .droid h2 { font-size: 29px; margin-bottom: 12px; } .droid .steps { margin-top: 18px; } .droid .steps li { border-top-color: #c3cee8; } .droid > h3 { font-size: 22px; margin-top: 22px; } .droid .acts { margin-top: 22px; }
+@media (max-width: 640px) { .droid { padding: 28px 20px; } .droid .steps li { grid-template-columns: 34px 1fr; column-gap: 10px; } }
