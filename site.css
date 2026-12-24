@@ -242,3 +242,4 @@ input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var
 
 /* 고객 지원 · 개인정보 처리방침 */
 .policy ul { padding-left: 1.2em; margin: 12px 0 0; } .policy li { margin: 10px 0; } .policy p + p { margin-top: 12px; } .policy strong { font-family: var(--head); font-weight: 400; color: var(--night); }
+.qna h3 { font-size: 21px; margin-top: 24px; } .qna h3 + p { margin-top: 4px; } .narrow .plain + p { margin-top: 14px; }
