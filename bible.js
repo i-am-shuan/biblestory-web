@@ -79,7 +79,7 @@
       time.textContent = clock(hold ? seek.value / 1000 * d : toV(t)) + (d ? ' / ' + clock(d) : ''); seek.setAttribute('aria-valuetext', time.textContent);
     };
     var end = function () { au.pause(); au.currentTime = 0; light(-1); tick(); face(); };
-    var tell = function () { $('.by', bar).textContent = BY[kind || mode()] + (SEG[kind || mode()].length ? '. 절 번호를 누르면 거기부터 읽어요.' : ''); };
+    var tell = function () { $('.by', bar).textContent = BY[mode()] + (SEG[mode()].length ? '. 절 번호를 누르면 거기부터 읽어요.' : ''); };
     var start = function (url, at) {
       if (au) { au.pause(); au.gone = true; }
       var a = au = new Audio(url); src = url; a.playbackRate = slowly() ? .8 : 1; was = -1;
