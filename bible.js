@@ -8,25 +8,11 @@
   var root = (document.currentScript || $('script[src*="bible.js"]')).src.replace(/bible\.js.*$/, '') + 'bible/';
   var reader = $('.reader');
 
-  // 낱말 발음: 원어민 낭독에서 잘라 낸 소리(bible/say). 없는 말과 소리를 못 받은 때만 기기에 들어 있는 영어 목소리로 읽는다
-  var synth = window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null;
-  var voice = function () {
-    var v = synth.getVoices().filter(function (x) { return /^en[-_]US/i.test(x.lang); });
-    var odd = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Good News|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox/; // 장난스러운 목소리는 쓰지 않는다
-    return v.filter(function (x) { return /Samantha|Ava|Allison|Google US|Aria|Jenny/.test(x.name); })[0] || v.filter(function (x) { return !odd.test(x.name); })[0];
-  };
-  var speak = function (text, rate) {
-    var u = new SpeechSynthesisUtterance(text), v = voice();
-    u.lang = 'en-US'; u.rate = rate; if (v) u.voice = v; synth.speak(u);
-  };
-  if (!synth) document.documentElement.classList.add('mute'); else synth.getVoices();
+  // 낱말 발음: 원어민 낭독에서 잘라 낸 소리(bible/say)만 쓴다. 기기에 든 기계 목소리는 쓰지 않는다 — 소리가 없는 말에는 단추를 달지 않는다
   var clip = null, rest = function () {}; // rest: 장 듣기를 잠깐 멈춘다
-  var say = function (w, c) {
-    rest(); if (clip) clip.pause(); if (synth) synth.cancel();
-    var own = function () { if (synth) { synth.cancel(); speak(w, .8); } };
-    if (!c) return own();
-    var a = clip = new Audio(root + 'say/' + c + '.m4a'), p;
-    a.addEventListener('error', own); p = a.play(); if (p) p.catch(function () { /* 다른 소리를 눌러 멈춤 */ });
+  var say = function (c) {
+    if (!c) return; rest(); if (clip) clip.pause();
+    var p = (clip = new Audio(root + 'say/' + c + '.m4a')).play(); if (p) p.catch(function () { /* 소리를 못 받았거나 다른 소리를 눌러 멈춤 */ });
   };
 
   // 보는 방법: 함께 · 한글 · 영어
@@ -95,7 +81,7 @@
     };
     // 절(줄)부터 듣는다. 보는 방법이 바뀌었으면 그에 맞는 소리로 바꾼다
     var from = function (row, lang) {
-      var k = mode(), url = k === 'en' ? bar.dataset.a : bar.dataset.m; if (synth) synth.cancel(); if (clip) clip.pause();
+      var k = mode(), url = k === 'en' ? bar.dataset.a : bar.dataset.m; if (clip) clip.pause();
       fail.hidden = true; bar.hidden = false; if (reader.dataset.view === 'ko' && k === 'en') show('both');
       var change = !au || (url !== src && !(k === 'en' && src === bar.dataset.b)); kind = k; tell();
       var g = SEG[k].filter(function (x) { return x[0] === row && (!lang || k !== 'both' || x[1] === lang); })[0] || SEG[k].filter(function (x) { return x[0] >= row; })[0], at = !row ? (k === 'ko' && SEG.ko[0] ? SEG.ko[0][2] - .05 : 0) : g ? Math.max(0, g[2] - .08) : 0;
@@ -141,10 +127,11 @@
     });
     return dict;
   };
+  var snd = function (li) { var b = $('.say', li); return b ? b.dataset.c : ''; }; // 목록 한 줄의 소리(없으면 빈칸)
   var icon = function (id) { return '<svg><use href="#' + id + '"/></svg>'; };
   var entry = function (w, pos, ipa, ko, savable, snd) {
     var box = el('div', 'entry'); box.dataset.w = w;
-    var s = el('button', 'say'); s.type = 'button'; s.dataset.say = w; if (snd) s.dataset.c = snd; s.setAttribute('aria-label', w + ' 발음 듣기'); s.innerHTML = icon('say'); box.appendChild(s);
+    if (snd) { var s = el('button', 'say'); s.type = 'button'; s.dataset.c = snd; s.setAttribute('aria-label', w + ' 발음 듣기'); s.innerHTML = icon('say'); box.appendChild(s); } else box.appendChild(el('span', 'nosay'));
     var d = el('div'), b = el('b', '', w); b.lang = 'en'; d.appendChild(b);
     if (ipa) { d.appendChild(document.createTextNode(' ')); d.appendChild(el('span', 'ipa', '[' + ipa + ']')); }
     var p = el('p', 'ko'); if (pos) { p.appendChild(el('i', '', pos)); p.appendChild(document.createTextNode(' ')); } p.appendChild(el('span', '', ko)); d.appendChild(p); box.appendChild(d);
@@ -188,13 +175,13 @@
 
   document.addEventListener('click', function (ev) {
     var t = ev.target, b;
-    if ((b = t.closest('.say'))) return say(b.dataset.say, b.dataset.c);
+    if ((b = t.closest('.say'))) return say(b.dataset.c);
     if ((b = t.closest('.keep'))) { keep(b.closest('[data-w]').dataset.w); if ($('#mine') && !pop) mine(); return; }
     if ((b = t.closest('.lex.off .ko'))) { b.classList.toggle('seen'); return; }
     var k = t.closest('.verses a.k'), ph = t.closest('.verses a.ph');
     if (ph) {
       ev.preventDefault(); var li = $(ph.getAttribute('href'));
-      return open(entry(li.dataset.w, '숙', '', $('.ko', li).textContent, false, $('.say', li).dataset.c), ph.getBoundingClientRect());
+      return open(entry(li.dataset.w, '숙', '', $('.ko', li).textContent, false, snd(li)), ph.getBoundingClientRect());
     }
     if (k) { ev.preventDefault(); return look(k.textContent, k.getBoundingClientRect()); }
     if (t.closest('.verses .en') && !String(getSelection())) { var at = wordAt(ev); if (at) return look(at.w, at.r); }
@@ -213,7 +200,7 @@
   var mix = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; };
   var test = $('[data-test]'), box = $('#test');
   if (test) test.addEventListener('click', function () {
-    var all = $$('.lex:not(.idi):not(.nam) li').map(function (li) { return { w: li.dataset.w, c: $('.say', li).dataset.c, ipa: ($('.ipa', li) || {}).textContent || '', ko: $('.ko span', li).textContent }; });
+    var all = $$('.lex:not(.idi):not(.nam) li').map(function (li) { return { w: li.dataset.w, c: snd(li), ipa: ($('.ipa', li) || {}).textContent || '', ko: $('.ko span', li).textContent }; });
     box.hidden = false; box.textContent = '';
     if (all.length < 4) { box.appendChild(el('p', '', '낱말을 네 개 이상 담으면 시험을 볼 수 있어요.')); return; }
     var ask = mix(all).slice(0, 8), n = 0, right = 0;
@@ -228,7 +215,7 @@
         var o = el('button', '', x.ko); o.type = 'button'; f.appendChild(o);
         o.addEventListener('click', function () {
           if (f.dataset.done) return;
-          if (x === q) { f.dataset.done = 1; o.classList.add('right'); if (first) right++; n++; say(q.w, q.c); setTimeout(next, 900); }
+          if (x === q) { f.dataset.done = 1; o.classList.add('right'); if (first) right++; n++; say(q.c); setTimeout(next, 900); }
           else { first = false; o.classList.add('wrong'); o.disabled = true; }
         });
       });
