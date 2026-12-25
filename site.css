@@ -249,6 +249,10 @@ input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var
 .scan { display: grid; grid-template-columns: 124px 1fr; gap: 18px; align-items: center; margin: 26px 0 0; max-width: 460px; font-size: 16px; line-height: 1.6; } .scan svg { width: 124px; height: 124px; display: block; } .scan b { display: block; font-size: 19px; color: var(--night); }
 .droid { background: var(--mist); border-radius: 24px; padding: 34px 32px; margin-top: 40px; scroll-margin-top: 20px; } .droid h2 { font-size: 29px; margin-bottom: 12px; } .droid .steps { margin-top: 18px; } .droid .steps li { border-top-color: #c3cee8; } .droid > h3 { font-size: 22px; margin-top: 22px; } .droid .acts { margin-top: 22px; }
 @media (max-width: 640px) { .droid { padding: 28px 20px; } .droid .steps li { grid-template-columns: 34px 1fr; column-gap: 10px; } }
+/* 7일 말씀 길 */
+.passage summary { cursor: pointer; font-size: 18px; color: var(--c); padding: 10px 0; } .passage h3 { font-size: 20px; margin-top: 14px; } .passage p { margin-top: 8px; line-height: 1.85; } .passage b { color: var(--gold-deep); font-size: .8em; margin-right: 4px; }
+@media print { .passage summary { display: none; } .passage p { margin-top: 2pt; font-size: 10pt; line-height: 1.5; } }
+
 /* 위젯 안내: 휴대폰 그림은 글자와 상자로만. 그림 속 이름은 모두 .wg-phone 안에서만 쓴다(한영 성경의 .ph = 숙어와 겹친 적이 있다) */
 .widget { margin-top: 64px; scroll-margin-top: 20px; } .widget h2 { font-size: 29px; margin-bottom: 12px; } .widget > p { max-width: 640px; }
 .soon { background: #fff2d6; border-radius: 16px; padding: 14px 18px; margin: 16px 0 0; font-size: 17px; line-height: 1.7; max-width: 640px; } .soon b { color: var(--night); }

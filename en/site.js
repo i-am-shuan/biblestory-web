@@ -44,4 +44,5 @@
     }
     if (ev.target.closest('[data-print]')) window.print();
   });
+  addEventListener('beforeprint', function () { document.querySelectorAll('.passage').forEach(function (d) { d.open = true; }); });
 })();

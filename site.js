@@ -69,4 +69,7 @@
     }
     if (ev.target.closest('[data-print]')) window.print();
   });
+
+  // 말씀 길: 접어 둔 본문도 종이에는 나온다
+  addEventListener('beforeprint', function () { document.querySelectorAll('.passage').forEach(function (d) { d.open = true; }); });
 })();
