@@ -255,7 +255,7 @@ input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var
 
 /* 새 버전에 든 기능(newin.py) */
 .newin { margin-top: 72px; scroll-margin-top: 20px; } .newin > h2 { font-size: 31px; } .newin .feat h3 { font-size: 27px; margin-bottom: 10px; } .newin .feat { margin-top: 44px; }
-.from { display: inline-block; margin-left: 9px; background: #fff2d6; color: #7a4a06; font: 400 14px/1 var(--head); border-radius: 10px; padding: 6px 9px; vertical-align: 3px; } .wallpic { display: block; width: 100%; height: auto; border-radius: 20px; margin: 22px 0 8px; } #wall .plain { margin-top: 22px; }
+.from { display: inline-block; margin-left: 9px; background: #fff2d6; color: #7a4a06; font: 400 14px/1 var(--head); border-radius: 10px; padding: 6px 9px; vertical-align: 3px; }
 
 /* 위젯 안내: 휴대폰 그림은 글자와 상자로만. 그림 속 이름은 모두 .wg-phone 안에서만 쓴다(한영 성경의 .ph = 숙어와 겹친 적이 있다) */
 .widget { margin-top: 64px; scroll-margin-top: 20px; } .widget h2 { font-size: 29px; margin-bottom: 12px; } .widget > p { max-width: 640px; }
