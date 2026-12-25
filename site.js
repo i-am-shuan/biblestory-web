@@ -14,6 +14,14 @@
     var im = $('#today-img'); im.href = today.href; $('img', im).src = 'img/card/' + p.id + '_' + p.k + '.webp';
   }
 
+  // 메뉴: 바깥을 누르거나 Esc를 누르거나 다른 쪽에서 되돌아오면 닫혀 있다
+  var menu = $('.mn-more');
+  if (menu) {
+    document.addEventListener('click', function (ev) { if (menu.open && !menu.contains(ev.target)) menu.open = false; });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+    addEventListener('pageshow', function () { menu.open = false; });
+  }
+
   // 이야기 찾기
   var find = $('#find');
   if (find) {
