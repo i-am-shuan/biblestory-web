@@ -33,6 +33,7 @@
       } else { b.classList.add('wrong'); b.disabled = true; $('.hint', f).hidden = false; }
     });
   });
+  $$('[data-from]').forEach(function (x) { if (Date.now() >= Date.parse(x.dataset.from)) x.hidden = false; });
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-yt]');
     if (b) {

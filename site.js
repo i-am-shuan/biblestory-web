@@ -57,6 +57,9 @@
     });
   });
 
+  // 예약해 둔 영상은 공개 시각이 지나면 보인다
+  $$('[data-from]').forEach(function (x) { if (Date.now() >= Date.parse(x.dataset.from)) x.hidden = false; });
+
   // 영상: 누르기 전에는 유튜브에 아무것도 묻지 않는다
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-yt]');
