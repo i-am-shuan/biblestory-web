@@ -120,7 +120,7 @@ a { color: var(--history); text-underline-offset: 4px; }
 .cards li > p:not([class]) { margin-top: 12px; font-size: 19px; line-height: 1.85; }
 .point { font-family: var(--head); font-size: 20px; color: var(--c); margin-top: 12px; line-height: 1.55; }
 .gospel { background: #eaf4ff; border-radius: 20px; padding: 28px; margin-top: 44px; } .gospel p { margin-top: 10px; }
-.watch .clip { max-width: 320px; margin-top: 18px; }
+.watch .vids { display: flex; flex-wrap: wrap; gap: 6px 22px; } .watch .clip { flex: 1 1 210px; max-width: 320px; margin-top: 18px; }
 .quiz { background: var(--mist); border-radius: 22px; padding: 30px 28px; }
 .quiz fieldset { border: 0; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
 .quiz legend { font-size: 21px; line-height: 1.5; margin-bottom: 12px; padding: 0; color: var(--night); }
