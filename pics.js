@@ -109,16 +109,16 @@
       var q = input.value.trim(); box.hidden = !q; all.hidden = !!q; grid.textContent = ''; if (!q || !data) return;
       var ref = /^(.*?)\s*(\d+)\s*(?:장|편)?$/.exec(q), flat = function (s) { return s.replace(/\s+/g, ''); }, words = q.split(/\s+/);
       var hit = data.filter(function (x) {
-        if (ref && ref[1]) return names[x[0]].indexOf(flat(ref[1])) === 0 && x[1] === +ref[2];
+        if (ref && ref[1]) return names[x[0]].indexOf(flat(ref[1])) === 0 && parseInt(x[1], 10) === +ref[2];
         if (names[x[0]] === flat(q)) return true;
         var t = x[2] + ' ' + x[4]; return words.every(function (w) { return t.indexOf(w) >= 0; }) || flat(t).indexOf(flat(q)) >= 0;
       });
-      hit.sort(function (a, b) { return b[5] - a[5]; }); // 긴 그림책이 있는 이야기를 먼저
+      hit.sort(function (a, b) { return b[5] - a[5]; }); // 자세히 본 대목, 긴 그림책이 있는 이야기를 먼저
       none.hidden = !!hit.length;
       hit.slice(0, 60).forEach(function (x) {
         var a = el('a', 'pb-card'), w = el('span', 'pb-pic'), im = el('img'); a.href = x[0] + '/' + x[1] + '/';
-        im.src = '../img/pic/s/' + x[0] + '/' + x[1] + '_' + x[3] + '.webp'; im.alt = ''; im.width = 360; im.height = 202; im.loading = 'lazy'; w.appendChild(im);
-        var at = el('span', '', names[x[0]] + ' ' + x[1] + (x[0] === 'psa' ? '편 ' : '장 ')); if (x[5]) at.appendChild(el('i', '', '긴 그림책'));
+        im.src = '../img/pic/s/' + x[0] + '/' + x[3] + '.webp'; im.alt = ''; im.width = 360; im.height = 202; im.loading = 'lazy'; w.appendChild(im);
+        var at = el('span', '', names[x[0]] + ' ' + (x[6] || x[1] + (x[0] === 'psa' ? '편 ' : '장 '))); if (x[5] === 1) at.appendChild(el('i', '', '긴 그림책'));
         a.appendChild(w); a.appendChild(el('b', '', x[2])); a.appendChild(at); grid.appendChild(a);
       });
     };

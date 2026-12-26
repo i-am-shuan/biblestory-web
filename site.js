@@ -14,6 +14,17 @@
     var im = $('#today-img'); im.href = today.href; $('img', im).src = 'img/card/' + p.id + '_' + p.k + '.webp';
   }
 
+  // 함께하는 방법: 홈페이지 주소 보내기(휴대폰은 보내기 창, 컴퓨터는 주소 복사)
+  $$('[data-tell]').forEach(function (b) {
+    var url = b.dataset.tell, can = !!navigator.share; if (!can && !navigator.clipboard) return;
+    if (!can) b.textContent = '홈페이지 주소 복사하기';
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      if (can) { navigator.share({ title: '바이블스토리', text: '그림과 소리로 만나는 성경 이야기', url: url }).catch(function () {}); return; }
+      navigator.clipboard.writeText(url).then(function () { b.textContent = '주소를 복사했어요'; }, function () { b.textContent = url.replace(/^https?:\/\/|\/$/g, ''); });
+    });
+  });
+
   // 메뉴: 바깥을 누르거나 Esc를 누르거나 다른 쪽에서 되돌아오면 닫혀 있다
   var menu = $('.mn-more');
   if (menu) {
