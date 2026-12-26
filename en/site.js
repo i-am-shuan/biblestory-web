@@ -1,6 +1,31 @@
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var picks = $('#picks'), today = $('#today');
+  if (picks && today) {
+    var list = JSON.parse(picks.textContent), now = new Date();
+    var day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+    var p = list[(day * 5) % list.length]; 
+    today.href = p.u;
+    $('b', today).textContent = p.t; $('.ref', today).textContent = p.r; $('.d', today).textContent = p.d;
+    if (p.v) $('.d', today).setAttribute('data-bsb', p.v); 
+    var im = $('#today-img'); im.href = today.href; $('img', im).src = '../' + p.i;
+  }
+  $$('[data-tell]').forEach(function (b) {
+    var url = b.dataset.tell, can = !!navigator.share; if (!can && !navigator.clipboard) return;
+    if (!can) b.textContent = "Copy the website address";
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      if (can) { navigator.share({ title: "Bible Story", text: "Bible stories to see and hear", url: url }).catch(function () {}); return; }
+      navigator.clipboard.writeText(url).then(function () { b.textContent = "The address is copied"; }, function () { b.textContent = url.replace(/^https?:\/\/|\/$/g, ''); });
+    });
+  });
+  var menu = $('.mn-more');
+  if (menu) {
+    document.addEventListener('click', function (ev) { if (menu.open && !menu.contains(ev.target)) menu.open = false; });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+    addEventListener('pageshow', function () { menu.open = false; });
+  }
   var find = $('#find');
   if (find) {
     var split = function (s) {

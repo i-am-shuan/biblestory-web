@@ -1,4 +1,4 @@
-// 그림 동화 · 성경 흐름(한국어 쪽에만): 큰 그림책으로 넘겨 보기, 책장 넘기기, 이야기 찾기, 약속 짝 찾기 놀이.
+// 그림 동화 · 성경 흐름: 큰 그림책으로 넘겨 보기, 책장 넘기기, 이야기 찾기, 약속 짝 찾기 놀이.
 // 이 파일이 없어도 쪽을 내리며 모두 읽을 수 있다. 소리와 방문 기록은 없다.
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -134,7 +134,7 @@
   if (play) {
     play.hidden = false;
     var pairs = $$('.fl-pairs > li').map(function (li) {
-      var side = function (c) { var s = $('.' + c, li); return { src: $('img', s).getAttribute('src'), text: $('p', s).textContent, ref: $('.at', s).textContent }; };
+      var side = function (c) { var s = $('.' + c, li); return { src: $('img', s).getAttribute('src'), text: $('p', s).textContent, ref: $('.at', s).textContent, bible: !!$('[data-bsb]', s) }; };
       return { theme: li.dataset.theme, name: $('h2', li).textContent, a: side('a'), b: side('b') };
     });
     var shuffle = function (l) { for (var i = l.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[k]; l[k] = t; } return l; };
@@ -144,7 +144,7 @@
         var p = order[n], seen = {}, pick = [p]; seen[p.theme] = 1; box.textContent = ''; box.scrollTop = 0;
         shuffle(pairs.slice()).forEach(function (x) { if (pick.length < 4 && !seen[x.theme]) { seen[x.theme] = 1; pick.push(x); } });
         var card = el('div', 'fl-ask'), im = el('img'); im.src = p.a.src; im.alt = ''; card.appendChild(im);
-        var t = el('div'); t.appendChild(el('b', '', '하나님의 약속 ' + (n + 1) + ' / 5')); t.appendChild(el('p', '', p.a.text)); t.appendChild(el('span', '', p.a.ref)); card.appendChild(t); box.appendChild(card);
+        var t = el('div'); t.appendChild(el('b', '', '하나님의 약속 ' + (n + 1) + ' / 5')); t.appendChild(el('p', p.a.bible ? 'bible' : '', p.a.text)); t.appendChild(el('span', '', p.a.ref)); card.appendChild(t); box.appendChild(card);
         box.appendChild(el('h2', '', '이 약속은 어떻게 이루어졌을까요?'));
         var say = el('p', 'fl-tell', '알맞은 그림을 눌러 보세요.'); say.setAttribute('aria-live', 'polite');
         var grid = el('div', 'fl-choose'), next = btn('btn gold', n < 4 ? '다음 약속 ›' : '다 찾았어요!', function () { n++; if (n < 5) turn(); else end(); }); next.hidden = true;

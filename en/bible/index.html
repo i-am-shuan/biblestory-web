@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#16234f">
 <link rel="icon" href="../../img/icon-48.png"><link rel="apple-touch-icon" href="../../img/icon-180.png">
 <link rel="preload" href="../../font/Jua-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../../site.css?v=18cb886b">
+<link rel="stylesheet" href="../../site.css?v=4f5df6f2">
 
 </head>
 <body class="is-bible">
@@ -23,7 +23,7 @@
 <header class="top"><div class="wrap">
 <a class="brand" href="../../en/"><img src="../../img/icon-180.png" width="38" height="38" alt="">Bible Story</a>
 <a class="lang" href="../../bible/" hreflang="ko" lang="ko">한국어</a>
-<nav aria-label="Main menu"><a href="../../en/bible/" aria-current=page>Bible</a><a href="../../en/#app">App</a></nav>
+<nav class="mn" aria-label="Main menu"><a href="../../en/picturebook/"><img src="../../img/menu/books.webp" width="96" height="96" alt="">Pictures</a><a href="../../en/flow/"><img src="../../img/menu/map.webp" width="96" height="96" alt="">Timeline</a><a href="../../en/bible/" aria-current=page><img src="../../img/menu/bible.webp" width="96" height="96" alt="">Bible</a><a href="../../en/paths/"><img src="../../img/menu/path.webp" width="96" height="96" alt="">7 Days</a><details class="mn-more"><summary><i></i>Menu</summary><div><a href="../../en/app/"><b>The App</b><span>A game that walks through the Bible</span></a><a href="../../en/widget/"><b>How to Use Widgets</b><span>See a verse on your home screen</span></a><a href="../../en/teachers/"><b>Sunday School</b><span>A 10-minute lesson and a handout</span></a><a href="../../en/android/"><b>Android Testers</b><span>Try it early and help us</span></a><a href="../../en/together/"><b>Ways to Help</b><span>Pray and tell others</span></a><a href="../../en/about/"><b>About</b><span>Who we are and what we believe</span></a><a href="../../en/support/"><b>Help</b><span>Answers to your questions</span></a></div></details></nav>
 </div></header>
 <main id="main">
 <div class="wrap"><header class="page-head"><h1>The Bible in English</h1><p>Read all 66 books in the Berean Standard Bible (BSB). Open a chapter and press Listen to hear it.</p><form class="find big" id="go"><label for="q">Go to a passage</label><input type="search" id="q" placeholder="John 3:16, Psalm 23" autocomplete="off"><button class="btn navy">Go</button><p id="go-no" class="small" hidden>We could not find that. Type a book and a chapter, like John 3.</p></form></header>
@@ -37,6 +37,7 @@
 <a class="g-letters" href="php/4/"><b>Philippians 4</b><span data-bsb="php 4:4">Rejoice in the Lord always.</span></a>
 <a class="g-wisdom" href="psa/1/"><b>Psalm 1</b><span data-bsb="psa 1:1">Blessed is the man who does not walk in the counsel of the wicked</span></a>
 </div></section>
+<section class="group"><h2>7-day reading paths <small>Read a little each day</small></h2><div class="tiles"><a class="tile g-law" href="../paths/covenant/"><img src="../../img/card/flood_5.webp" width="640" height="360" alt="" loading="lazy"><b>God’s covenant in 7 days</b><span>From the rainbow to the new covenant</span></a><a class="tile g-gospels" href="../paths/firstpromise/"><img src="../../img/card/eden_4.webp" width="640" height="360" alt="" loading="lazy"><b>The first promise in 7 days</b><span>Following the promise of Genesis 3:15</span></a><a class="tile g-acts" href="../paths/stephen/"><img src="../../img/card/abraham_0.webp" width="640" height="360" alt="" loading="lazy"><b>Stephen’s sermon in 7 days</b><span>Acts 7 side by side with the Old Testament</span></a><a class="tile g-revelation" href="../paths/revelation/"><img src="../../img/card/patmos_5.webp" width="640" height="360" alt="" loading="lazy"><b>Revelation in 7 days</b><span>From the first greeting to the new heaven and new earth</span></a><a class="tile g-prophets" href="../paths/immanuel/"><img src="../../img/pic/mat/1d_5.webp" width="800" height="450" alt="" loading="lazy"><b>Immanuel in 7 days</b><span>Follow the promise that God is with us</span></a><a class="tile g-letters" href="../paths/obey/"><img src="../../img/pic/luk/3_1.webp" width="800" height="450" alt="" loading="lazy"><b>Obedience in 7 days</b><span>Following God with our lives, not only with words</span></a></div></section>
 <section class="group g-law" id="law"><h2>The Law <small>Genesis to Deuteronomy</small></h2><div class="books"><a href="gen/"><b>Genesis</b></a><a href="exo/"><b>Exodus</b></a><a href="lev/"><b>Leviticus</b></a><a href="num/"><b>Numbers</b></a><a href="deu/"><b>Deuteronomy</b></a></div></section>
 <section class="group g-history" id="history"><h2>History <small>Joshua to Esther</small></h2><div class="books"><a href="jos/"><b>Joshua</b></a><a href="jdg/"><b>Judges</b></a><a href="rut/"><b>Ruth</b></a><a href="1sa/"><b>1 Samuel</b></a><a href="2sa/"><b>2 Samuel</b></a><a href="1ki/"><b>1 Kings</b></a><a href="2ki/"><b>2 Kings</b></a><a href="1ch/"><b>1 Chronicles</b></a><a href="2ch/"><b>2 Chronicles</b></a><a href="ezr/"><b>Ezra</b></a><a href="neh/"><b>Nehemiah</b></a><a href="est/"><b>Esther</b></a></div></section>
 <section class="group g-wisdom" id="wisdom"><h2>Wisdom <small>Job to Song of Songs</small></h2><div class="books"><a href="job/"><b>Job</b></a><a href="psa/"><b>Psalms</b></a><a href="pro/"><b>Proverbs</b></a><a href="ecc/"><b>Ecclesiastes</b></a><a href="sng/"><b>Song of Songs</b></a></div></section>
@@ -52,9 +53,9 @@
 <p>Read the <a href="../../en/bible/">Bible</a> in English, and listen as you read.</p>
 <ul>
 <li><a href="https://apps.apple.com/app/id6840846775">App Store</a></li><li><a href="https://www.youtube.com/@biblestory.adventure">YouTube (Korean)</a></li>
-<li><a href="mailto:biblestory.support@gmail.com">biblestory.support@gmail.com</a></li><li><a href="../../privacy/">Privacy policy (Korean, with an English summary)</a></li>
+<li><a href="mailto:biblestory.support@gmail.com">biblestory.support@gmail.com</a></li><li><a href="../../en/widget/">How to Use Widgets</a></li><li><a href="../../en/android/">Android Testers</a></li><li><a href="../../en/together/">Ways to Help</a></li><li><a href="../../en/support/">Help</a></li><li><a href="../../privacy/">Privacy policy (Korean, with an English summary)</a></li>
 </ul>
 </div></footer>
-<script src="../../en/site.js?v=64a0f7d9" defer></script><script src="../../en/bible.js?v=0a0fe7fb" defer></script>
+<script src="../../en/site.js?v=fe0a40e1" defer></script><script src="../../en/bible.js?v=0a0fe7fb" defer></script>
 </body>
 </html>
