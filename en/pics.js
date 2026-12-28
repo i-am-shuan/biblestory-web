@@ -110,7 +110,7 @@
       hit.slice(0, 60).forEach(function (x) {
         var a = el('a', 'pb-card'), w = el('span', 'pb-pic'), im = el('img'); a.href = x[0] + '/' + x[1] + '/';
         im.src = '../../img/pic/s/' + x[0] + '/' + x[3] + '.webp'; im.alt = ''; im.width = 360; im.height = 202; im.loading = 'lazy'; w.appendChild(im);
-        var at = el('span', '', (x[0] === 'psa' ? 'Psalm' : names[x[0]]) + ' ' + (x[6] || x[1]) + ' '); if (x[5] === 1) at.appendChild(el('i', '', "Long picture book"));
+        var ref2 = (x[0] === 'psa' ? 'Psalm' : names[x[0]]) + ' ' + (x[6] || x[1]), at = el('span', '', ref2 === x[2] ? '' : ref2 + ' '); if (x[5] === 1) at.appendChild(el('i', '', "Long picture book"));
         a.appendChild(w); a.appendChild(el('b', '', x[2])); a.appendChild(at); grid.appendChild(a);
       });
     };
