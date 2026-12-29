@@ -392,6 +392,15 @@ input[type=search] { flex: 1; min-width: 0; min-height: 50px; font: 400 18px var
   .pb section { margin-top: 10pt; break-inside: avoid; } .pb section > h2 { font-size: 14pt; margin: 0 0 3pt; } .pb-key, .fl-promise { padding: 8pt 12pt; border: 1px solid #d9c9a3; background: none; } .pb-key p { font-size: 14pt; } .pb-words dt { font-size: 12pt; margin-top: 4pt; } .fl-head { background: none; padding: 0; grid-template-columns: 90px 1fr; }
 }
 
+/* 복음 안내 */
+.gp-page .cards h2 { display: flex; align-items: center; gap: 12px; } .gp-page h2 i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: var(--night); font: 400 25px/1 var(--head); }
+.gp-page .cards img { aspect-ratio: 16 / 9; object-fit: cover; }
+.gp-verse { margin: 22px 0 0; padding: 20px 24px 16px; background: #fff; border-radius: 20px; box-shadow: 0 0 0 2px #ecdcb8; } .gp-verse p { font: 400 23px/1.65 var(--head); color: var(--night); } .gp-verse cite { display: block; margin-top: 4px; font-style: normal; } .gp-verse cite a { display: inline-block; padding: 8px 0; font-size: 17px; color: var(--gold-deep); }
+.gp-verse + .gp-verse { margin-top: 14px; }
+.gp-pray { margin-top: 26px; padding: 26px 28px; background: #e8f2fc; border-radius: 24px; } .gp-pray h3 { font-size: 24px; margin-bottom: 8px; } .gp-pray p { font-size: 18.5px; line-height: 1.8; } .gp-pray .say-it { margin: 16px 0; padding-left: 18px; border-left: 5px solid #8fb7e0; font-size: 20px; } .gp-pray .gp-note { color: var(--soft); font-size: 17px; }
+.gp-next { margin-top: 18px; } .cards .gp-next li { margin: 0 0 12px; padding: 0; border: 0; font-size: 19px; line-height: 1.8; } .gp-next b { color: var(--night); } .gp-next a { white-space: nowrap; }
+@media print { .gp-verse { box-shadow: none; padding: 0; } .gp-verse p { font-size: 11pt; } .gp-pray { background: none; padding: 0; } .gp-pray p, .gp-pray .say-it, .gp-next li { font-size: 11pt; } }
+
 /* 위젯 안내: 휴대폰 그림은 글자와 상자로만. 그림 속 이름은 모두 .wg-phone 안에서만 쓴다(한영 성경의 .ph = 숙어와 겹친 적이 있다) */
 .widget { margin-top: 64px; scroll-margin-top: 20px; } .widget h2 { font-size: 29px; margin-bottom: 12px; } .widget > p { max-width: 640px; }
 .soon { background: #fff2d6; border-radius: 16px; padding: 14px 18px; margin: 16px 0 0; font-size: 17px; line-height: 1.7; max-width: 640px; } .soon b { color: var(--night); }
