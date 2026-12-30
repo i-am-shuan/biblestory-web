@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>바이블스토리 | Bible Story</title>
 <meta name="robots" content="noindex">
-<script>(function(){var p=location.pathname;location.replace("https://bible-story.org"+(p==="/en"?"/":p.indexOf("/en/")===0?p.slice(3):"/ko"+p)+location.search+location.hash)})();</script>
+<script>(function(){var p=location.pathname,top=/^\/(?:img|font)\/|^\/site\.css$/.test(p);location.replace("https://bible-story.org"+(p==="/en"?"/":p.indexOf("/en/")===0?p.slice(3):top?p:"/ko"+p)+location.search+location.hash)})();</script>
 </head>
 <body><p lang="ko"><a href="https://bible-story.org/ko/">바이블스토리 홈페이지는 bible-story.org로 옮겼어요.</a></p><p lang="en"><a href="https://bible-story.org/">Bible Story is now at bible-story.org.</a></p></body>
 </html>
